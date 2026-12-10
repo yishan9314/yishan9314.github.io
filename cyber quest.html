@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="探索十座島嶼，和機器人米洛一起練習 AI 風險判斷、資料保護與資訊查證。">
+<title>Cyber Quest 資安守護者｜AI 安全冒險學院</title>
+<link rel="stylesheet" href="game/style.css">
+<script defer src="game/curriculum.js"></script>
+<script defer src="game/state.js"></script>
+<script defer src="game/scene.js"></script>
+<script defer src="game/certificate.js"></script>
+<script defer src="game/app.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 3 21 7v5c0 4-4 7-9 9-5-2-9-5-9-9V7z"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M3 4h5l4 3 4-3h5v15h-5l-4 2-4-2H3zM12 7v14"/></symbol>
+<symbol id="flask" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v7L4 19q-1 2 1 2h14q2 0 1-2l-6-9V3M7 16h10"/></symbol>
+<symbol id="award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8 14-2 8 6-3 6 3-2-8"/></symbol>
+<symbol id="bag" viewBox="0 0 24 24"><path d="M5 8h14l2 13H3zM9 9V6a3 3 0 0 1 6 0v3"/></symbol>
+<symbol id="chart" viewBox="0 0 24 24"><path d="M3 4v17h18M8 16v-4m5 4V8m5 8V5"/></symbol>
+<symbol id="scroll" viewBox="0 0 24 24"><path d="M6 3h14q2 3 0 6h-3v9q0 3-3 3H5q-3 0-2-5h10q-1 5 1 5M6 3q-2 0-2 3v7m5-5h5m-5 4h5"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><path d="m9 3-1 3-3 1 1 3-2 2 2 2-1 3 3 1 1 3h6l1-3 3-1-1-3 2-2-2-2 1-3-3-1-1-3z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+<symbol id="coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m12 7 4 5-4 5-4-5z"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zm12-1q5 4 0 8m2-11q8 7 0 14"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-7z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 4 13C-1 6 7 2 12 8c5-6 13-2 8 5z"/></symbol>
+<symbol id="robot" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 7V3m-2 0h4M2 11v4m20-4v4M8 12v1m8-1v1m-6 3h4"/></symbol>
+</svg>
+<div class="shell">
+<div id="sidebar" class="game-dock"></div>
+<main>
+<header id="topbar" class="topbar"></header>
+<div id="view" class="view"></div>
+<footer>Cyber Quest · AI 安全冒險學院 <span>離線學習版</span></footer>
+</main>
+</div>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<section id="print-sheet"></section>
+</body>
+</html>
