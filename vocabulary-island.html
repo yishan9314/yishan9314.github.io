@@ -624,6 +624,64 @@ legend { color:var(--muted); }
 @media(max-width:780px){.room-layout.free-home{grid-template-columns:minmax(0,1fr)}}
 
 </style>
+  <style>
+.expedition-avatar{position:absolute;z-index:8;width:clamp(31px,4vw,76px);aspect-ratio:1;transform:translate(-50%,-91%);pointer-events:none}
+.expedition-avatar canvas{display:block;width:100%;height:100%;image-rendering:pixelated;transform:scaleX(var(--facing,1));filter:drop-shadow(0 3px #2d4e4366)}
+.expedition-avatar i{position:absolute;inset:30% 4% 7%;z-index:-1;opacity:0;background:radial-gradient(ellipse,#fff5aa 4%,#a5efde8a 36%,transparent 71%);transform:rotate(-15deg) scale(1.8);transition:opacity .18s}
+.expedition-avatar[data-airborne] i{opacity:1}
+.atlas-board[aria-busy=true] .atlas-island{cursor:wait}
+.atlas-island[data-locked=true]>canvas,.atlas-island[data-locked=true] .atlas-air{filter:grayscale(.72) brightness(.76);opacity:.78}
+.atlas-island[data-locked=true] .atlas-label{background:#3d474a;color:#edf0e0;border-color:#a0adaa}
+.atlas-island[data-cleared=true] .atlas-label i{color:#c9f8aa}
+.atlas-island[data-opening]{animation:isle-awake .7s steps(10) both;z-index:7}
+.atlas-board[data-finale]{animation:isle-awake .9s ease both}
+@keyframes isle-awake{0%{filter:saturate(.25) brightness(.7)}45%{filter:brightness(1.35) drop-shadow(0 0 14px #fff3a1)}100%{filter:brightness(1)}}
+.atlas-air{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.atlas-air i,.atlas-air b{position:absolute;display:block;width:4%;height:5%;border-radius:0;background:#f9e9ad;opacity:.46;animation:isle-lights 3.2s steps(9) infinite both}
+.atlas-air i{left:58%;top:37%}.atlas-air b{left:29%;top:54%;animation-delay:-1.7s}
+.atlas-air em{position:absolute;top:53%;left:24%;width:4%;height:4%;opacity:.5;background:#f4dda0;animation:isle-drift 2.9s steps(11) infinite}
+.atlas-island[data-island="1"] .atlas-air i{left:56%;top:29%;background:#fcf1d0;box-shadow:-5px 8px #fff2d5,3px 4px #fbe6be;animation-name:isle-smoke}
+.atlas-island[data-island="1"] .atlas-air b{left:54%;top:18%;width:7%;height:3%;background:#cc9162;transform-origin:left;animation:isle-flag 1.4s steps(5) infinite}
+.atlas-island[data-island="1"] .atlas-air em{left:32%;top:48%;background:#efaf98;clip-path:polygon(0 10%,42% 27%,50% 46%,58% 27%,100% 10%,90% 78%,58% 78%,50% 93%,42% 78%,10% 78%);animation-name:isle-butterfly}
+.atlas-island[data-island="2"] .atlas-air i{left:23%;top:56%;background:#ece5a1}.atlas-island[data-island="2"] .atlas-air b{background:#d9f3a7;animation-name:isle-fall}
+.atlas-island[data-island="2"] .atlas-air em{left:76%;top:43%;width:7%;height:10%;background:#7eaf7299;clip-path:polygon(52% 0,70% 32%,62% 42%,100% 84%,0 84%,30% 41%,25% 31%);transform-origin:50% 90%;animation:isle-sway 2.2s ease-in-out infinite}
+.atlas-island[data-island="3"] .atlas-air i{left:50%;top:18%;width:28%;height:7%;background:linear-gradient(90deg,#fff6b5,transparent);transform-origin:left;animation:isle-beam 4s steps(13) infinite}
+.atlas-island[data-island="3"] .atlas-air b{left:65%;top:72%;width:11%;height:2%;background:#edf5d5;animation:isle-drift 3s steps(9) infinite}
+.atlas-island[data-island="3"] .atlas-air em{top:18%;left:23%;width:9%;height:6%;background:#fff9e4;clip-path:polygon(0 24%,40% 35%,50% 62%,61% 35%,100% 24%,64% 75%,50% 100%,38% 75%);animation-name:isle-butterfly}
+.atlas-island[data-island="4"] .atlas-air i{left:57%;top:35%;width:21%;height:5%;background:#f9f0f0;box-shadow:7px 4px #f9f0f096;animation:isle-drift 4.5s steps(14) infinite}
+.atlas-island[data-island="5"] .atlas-air i{left:53%;top:49%;background:#c2f0d8;box-shadow:0 0 10px #9bfadc}.atlas-island[data-island="5"] .atlas-air b{top:66%;left:75%;background:#b5fae6}
+.atlas-island[data-island="5"] .atlas-air em{left:64%;top:53%;background:#f3e9bb;clip-path:polygon(48% 0,58% 0,58% 27%,100% 27%,100% 39%,58% 39%,58% 69%,83% 69%,83% 81%,58% 81%,58% 100%,48% 100%,48% 54%,0 54%,0 42%,48% 42%);animation-name:isle-lights}
+.atlas-island[data-island="6"] .atlas-air i{left:25%;top:18%;width:54%;height:12%;background:linear-gradient(125deg,transparent,#88ebc895,#e5d7fe96,transparent);animation:isle-drift 5s ease-in-out infinite}
+.atlas-island[data-island="6"] .atlas-air b{height:3%;width:2.5%;background:#fff;animation-name:isle-fall}
+@keyframes isle-lights{0%,100%{opacity:.15;transform:translateY(-5px)}55%{opacity:.8;transform:translateY(4px)}}
+@keyframes isle-smoke{0%{opacity:0;transform:translateY(0)}40%{opacity:.58}100%{opacity:0;transform:translate(11px,-20px)}}
+@keyframes isle-drift{0%,100%{opacity:.2;transform:translateX(-12px)}55%{opacity:.65;transform:translateX(8px)}}
+@keyframes isle-flag{0%,100%{opacity:.66;transform:scaleX(.7)}50%{opacity:.96;transform:scaleX(1)}}
+@keyframes isle-fall{0%{opacity:0;transform:translateY(-10px)}35%{opacity:.8}100%{opacity:0;transform:translate(7px,16px)}}
+@keyframes isle-beam{0%,100%{opacity:.18;transform:rotate(-14deg)}50%{opacity:.75;transform:rotate(12deg)}}
+@keyframes isle-butterfly{0%,100%{transform:translate(-10px,3px) scaleY(.55)}50%{transform:translate(13px,-9px) scaleY(1.25)}}
+@keyframes isle-sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(8deg)}}
+.expedition-toast{position:fixed;z-index:26;right:20px;bottom:max(88px,calc(env(safe-area-inset-bottom) + 75px));width:min(295px,calc(100vw - 25px));pointer-events:none;isolation:isolate}
+.expedition-toast:empty{display:none}
+.expedition-toast>*{display:block;width:100%;border:1px solid #97a978;background:#25443bf5;color:#fff1c8;box-shadow:0 3px #17362b;padding:8px 12px;border-radius:7px;text-align:left;font-weight:750;font-size:.83rem;animation:arrival-note .24s steps(8)}
+.expedition-toast button{pointer-events:auto;cursor:pointer}.expedition-toast[data-priority="3"]>*{border:2px solid #d6bb76}
+@keyframes arrival-note{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
+.expedition-inbox{list-style:none;margin:0;padding:0;display:grid;gap:8px}.expedition-inbox li{display:flex;gap:8px;align-items:center;padding:8px;background:var(--bg);border:1px solid var(--line);border-radius:7px}.expedition-inbox li div{flex:1;min-width:0;overflow-wrap:anywhere}.expedition-inbox time{display:block;font-size:.78em;color:var(--muted)}
+.expedition-finale{text-align:center;display:grid;justify-items:center;gap:9px}.expedition-finale .pixel{width:92px;height:92px;filter:drop-shadow(0 0 16px #e9c46b);animation:isle-lights 2.8s infinite}.expedition-finale strong{font-size:1.3rem}.expedition-earnings{font-weight:750}
+.expedition-finale{position:relative;isolation:isolate}.expedition-finale::before,.expedition-finale::after{content:"";position:absolute;top:27px;left:50%;width:5px;height:5px;background:#f1cc79;box-shadow:-89px 18px #ca8b9d,68px -2px #8fa9d2,105px 28px #d3ac68,-55px -15px #81bb9a,100px -17px #af99cb,-117px 30px #9dc9b1;z-index:-1;animation:isle-confetti 1.5s steps(19) both}.expedition-finale::after{animation-delay:.17s;transform:rotate(22deg)}
+@keyframes isle-confetti{0%{opacity:0;scale:.15}35%{opacity:1;scale:1.05}100%{opacity:0;translate:0 48px;scale:1.15}}
+.expedition-home{display:grid;gap:7px;padding:8px 0 13px;margin-bottom:8px;border-bottom:1px solid var(--line)}.expedition-home p{margin:0;color:var(--muted);font-size:.84rem}.expedition-home button{justify-self:start}
+.room-locked-item small{display:block;color:var(--muted);font-size:.74rem;font-weight:500}
+.free-room{scroll-margin:85px}
+@media(min-width:781px){.free-home .store-list{max-height:min(46svh,420px);overflow:auto;overscroll-behavior:contain;padding:3px}}
+.free-room-residents{transform:translate(-27%,-83%)}.room-reaction{position:absolute;right:38%;top:-16%;font-size:1rem;color:#dd687e;text-shadow:0 1px #fff3d3}
+.atlas-commands{flex-wrap:wrap}
+@media(max-width:620px){.game-player{max-width:36vw}.game-meters{gap:3px}.game-inbox-button{min-width:28px}.expedition-toast{right:9px;bottom:max(70px,calc(env(safe-area-inset-bottom) + 65px));width:min(260px,calc(100vw - 18px))}}
+@media(prefers-reduced-motion:reduce){.atlas-air *, .atlas-board[data-finale], .atlas-island[data-opening], .expedition-finale .pixel,.expedition-finale::before,.expedition-finale::after,.expedition-toast>*{animation:none!important}}
+[data-motion=off] :is(.atlas-air *, .atlas-board[data-finale], .atlas-island[data-opening], .expedition-finale .pixel,.expedition-toast>*){animation:none!important}
+[data-motion=off] .expedition-finale::before,[data-motion=off] .expedition-finale::after{animation:none!important}
+
+</style>
   <script>
 /* Report failures before the game has mounted, including failed script loads. */
 globalThis.WQStartup = (() => {
@@ -1128,6 +1186,19 @@ globalThis.WQPixel = (() => {
       drawSprite(ctx, canvas.dataset.pixel, 0, 0, 1, canvas.dataset.variant);
     }
   }
+  function traveler(canvas,variant,step=0,blink=false){
+    const ctx=canvas.getContext('2d');
+    ctx.clearRect(0,0,16,16);
+    ctx.save();
+    ctx.translate(0,step%2?-1:0);
+    drawSprite(ctx,'avatar',0,0,1,variant,blink);
+    ctx.restore();
+    if(step){
+      ctx.clearRect(3,13,10,3);
+      ctx.fillStyle='#464754';ctx.fillRect(step%2?4:6,13,2,2);ctx.fillRect(step%2?9:11,14,2,2);
+      ctx.fillStyle='#ccd4a7';ctx.fillRect(step%2?3:6,15,3,1);ctx.fillRect(step%2?9:11,15,3,1);
+    }
+  }
   const themes = [
     ['#dbe9cc','#c2d7ae','#9eb789','#a6bc79','#789557','#efc187'],
     ['#ccd9c9','#adc9aa','#759e87','#668b62','#4e775e','#d2ae74'],
@@ -1238,7 +1309,7 @@ globalThis.WQPixel = (() => {
       ctx.fillRect(Math.floor(w*.89)+(leaf-30),ground-15+Math.floor((leaf-26)/3),2,1);
     }
   }
-  return {icons, landscape, actors};
+  return {icons, landscape, actors, traveler};
 })();
 
 </script>
@@ -1317,7 +1388,7 @@ globalThis.WQRPG=(()=>{
     if(previous&&next.xp>=previous.xp){
       if(next.level>previous.level)pending={...pending,kind:'level',from:previous.level,to:next.level,oldXP:previous.xp,newXP:next.xp};
       else if(next.gold>previous.gold||next.badges>previous.badges||next.items>previous.items||next.stages>previous.stages){
-        pending={kind:pending?.kind||'reward',combo:pending?.combo,gold:next.gold-previous.gold,
+        pending={...pending,kind:pending?.kind||'reward',gold:next.gold-previous.gold,
           badge:next.badges>previous.badges,item:next.items>previous.items};
       }
     }
@@ -1338,7 +1409,7 @@ globalThis.WQRPG=(()=>{
       const texts={correct:locale('命中！','Hit!'),wrong:locale('穩住，聽聽提示','Steady. Listen to the hint.'),
         victory:'VICTORY',level:'LEVEL UP · '+event.from+' → '+event.to,portal:locale('傳送門開啟','Portal open'),
         reward:locale('冒險獎勵','Adventure rewards'),import:locale('圖書館新增 '+(event.count||0)+' 個詞條',(event.count||0)+' entries added')};
-      label.textContent=(texts[event.kind]||'')+(event.combo>=3?' · COMBO ×'+event.combo:'')+(event.gold>0?' · +'+event.gold+' G':'')+
+      label.textContent=(texts[event.kind]||'')+(event.combo>=3?' · COMBO ×'+event.combo:'')+(event.xp>0?' · +'+event.xp+' XP':'')+(event.gold>0?' · +'+event.gold+' G':'')+
         (event.badge?locale(' · 徽章',' · Badge'):'')+(event.item?locale(' · 收藏',' · Collectible'):'');
       label.dataset.kind=event.kind;
       if(event.kind==='level'){
@@ -1548,6 +1619,7 @@ globalThis.WQGameScreen=(()=>{
         ${P('avatar',S.profile.avatar)}<span><strong>Word Adventure</strong><small>${E(S.profile.name)}</small></span>
       </button>
       <div class="game-meters">
+        <button type="button" class="game-meter game-inbox-button" data-action="notice-center" aria-label="${L('通知中心','Notifications')}" title="${L('通知中心','Notifications')}">✦</button>
         <span class="game-meter game-rank" title="${L('冒險等級','Adventure rank')}">Lv. ${C.rank(S.xp)}</span>
         <span class="game-meter game-gold" title="${L('金幣','Coins')}">${P('chest')} ${S.gold}</span>
         <span class="game-meter game-xp" title="${L('經驗值','Experience')}">${P('star')} ${S.xp} XP
@@ -1565,6 +1637,7 @@ globalThis.WQGameScreen=(()=>{
       </nav>`;
   }
   function map({S,L,P,counts,worlds,nav,B}){
+    const journey=globalThis.WQExpedition, stop=S.expedition.stop;
     const explored=worlds.filter((_,i)=>counts(i+1).learned>0).length;
     const destinations=nav.filter(([id])=>!zone(id)).map(([id,zh,en,icon])=>['nav:'+id,zh,en,icon]);
     destinations.push(['camp-log','營地任務','Camp quests','map'],['backpack','單字背包','Word backpack','backpack']);
@@ -1576,24 +1649,27 @@ globalThis.WQGameScreen=(()=>{
         <div class="atlas-cluster atlas-worlds" role="group" aria-label="${L('冒險區域','Adventure worlds')}">
         ${worlds.map(([zh,en],i)=>{
           const level=i+1;
-          const current=level===S.profile.level;
+          const current=stop==='world:'+level, locked=!journey.open(S,level), finished=journey.complete(S,level);
           const p=counts(level);
-          return `<button class="atlas-island" type="button" data-action="world:${level}" data-island="${level}" data-current="${current}"
-            aria-label="${L(zh,en)} · Level ${level} · ${L('已學習','Studied')} ${p.learned} / ${p.total}">
+          const state=finished?L('已通關','Completed'):locked?L('未解鎖','Locked'):current?L('探索中','Exploring'):L('已解鎖','Unlocked');
+          return `<button class="atlas-island" type="button" data-action="world:${level}" data-island="${level}" data-current="${current}" data-locked="${locked}" data-cleared="${finished}"
+            aria-label="${L(zh,en)} · Level ${level} · ${state} · ${L('已學習','Studied')} ${p.learned} / ${p.total}">
             <canvas width="166" height="110" data-island-art="${i}" aria-hidden="true"></canvas>
-            <span class="atlas-label"><small>${String(level).padStart(2,'0')}</small><strong>${L(zh,en)}</strong>${p.learned>0?' <i>✦</i>':''}</span>
-            ${current?`<span class="atlas-traveler">${P('avatar',S.profile.avatar)}</span>`:''}
+            <span class="atlas-air" aria-hidden="true"><i></i><b></b><em></em></span>
+            <span class="atlas-label"><small>${String(level).padStart(2,'0')}</small><strong>${L(zh,en)}</strong>${finished?' <i>✓</i>':locked?' <i>◇</i>':current?' <i>✦</i>':''}</span>
             </button>`;
         }).join('')}
         </div>
         <div class="atlas-cluster atlas-destinations" role="group" aria-label="${L('功能小島','Activity islands')}">
-        ${destinations.map(([action,zh,en,icon],i)=>`<button class="atlas-island atlas-destination" type="button" data-action="${action}">
+        ${destinations.map(([action,zh,en,icon],i)=>`<button class="atlas-island atlas-destination" type="button" data-action="${action}" data-current="${stop===action}">
           <canvas width="166" height="110" data-destination-art="${i}" aria-hidden="true"></canvas>
           <span class="atlas-landmark">${P(icon)}</span><span class="atlas-label"><strong>${L(zh,en)}</strong></span>
         </button>`).join('')}
         </div>
+        <span class="expedition-avatar" data-map-actor data-stop="${stop}" data-variant="${S.profile.avatar}" aria-hidden="true"><i></i><canvas width="16" height="16"></canvas></span>
       </div>
       <div class="atlas-controls"><div class="atlas-commands">
+        ${S.expedition.pending?B('continue-expedition',L('繼續新島旅程','Continue expedition'),'primary'):''}
         ${B(S.session&&!S.session.done?'resume':'daily',S.session&&!S.session.done?L('繼續旅程','Resume quest'):L('今日任務','Daily quest'),'primary')}
         ${B('narrate:intro',L('聽伊芙說故事','Talk to Eve'))}
       </div>
@@ -1701,25 +1777,158 @@ globalThis.WQGameScreen=(()=>{
     }
   }
   let atlasObserver;
+  let crossing=null,idleTimer;
+  const target=(board,stop)=>[...board.querySelectorAll('.atlas-island')].find(node=>node.dataset.action===stop);
+  function anchor(board,island){
+    const a=board.getBoundingClientRect(), b=island.getBoundingClientRect();
+    return [b.left-a.left+b.width*.72,b.top-a.top+b.height*.81];
+  }
+  function actorAt(actor,x,y){actor.style.left=x+'px';actor.style.top=y+'px';}
+  function sail(board,stop,motion,arrival,unlock=false){
+    if(crossing?.isConnected)return;
+    const actor=board.querySelector('[data-map-actor]'), from=target(board,actor.dataset.stop), to=target(board,stop);
+    if(!from||!to||!motion||matchMedia('(prefers-reduced-motion: reduce)').matches){arrival();return;}
+    crossing=board;
+    board.setAttribute('aria-busy','true');
+    if(unlock)to.dataset.opening='';
+    const sprite=actor.querySelector('canvas');
+    const distance=Math.hypot(...anchor(board,to).map((v,i)=>v-anchor(board,from)[i]));
+    const wait=unlock?350:0, duration=from===to?220:Math.min(1250,620+distance*.55);
+    const start=performance.now();
+    const frame=now=>{
+      if(!board.isConnected||crossing!==board){if(crossing===board)crossing=null;return;}
+      const t=Math.max(0,Math.min(1,(now-start-wait)/duration));
+      const [x,y]=anchor(board,from),[nx,ny]=anchor(board,to), dx=nx-x;
+      const jump=t>.18&&t<.83?Math.sin((t-.18)/.65*Math.PI)*Math.min(60,15+distance*.095):0;
+      const step=t>0&&t<1&&jump<8?Math.floor((now-start)/85)%4+1:0;
+      actorAt(actor,x+dx*t,y+(ny-y)*t-jump);
+      actor.style.setProperty('--facing',dx<0?-1:1);
+      actor.toggleAttribute('data-airborne',jump>=8);
+      WQPixel.traveler(sprite,actor.dataset.variant,step);
+      if(t<1)requestAnimationFrame(frame);
+      else {crossing=null;board.removeAttribute('aria-busy');arrival();}
+    };
+    requestAnimationFrame(frame);
+  }
   function paint(root,dark){
     atlasObserver?.disconnect();
+    clearInterval(idleTimer);
     const board=root.querySelector('[data-atlas]');
     if(!board)return;
-    paintRoutes(board,dark);
-    atlasObserver=new ResizeObserver(()=>paintRoutes(board,dark));
+    const actor=board.querySelector('[data-map-actor]'), sprite=actor.querySelector('canvas');
+    const draw=()=>{
+      paintRoutes(board,dark);
+      const island=target(board,actor.dataset.stop);
+      if(island&&!crossing)actorAt(actor,...anchor(board,island));
+    };
+    draw();
+    atlasObserver=new ResizeObserver(draw);
     atlasObserver.observe(board);
     for(const island of board.querySelectorAll('[data-island-art]'))paintIsland(island,Number(island.dataset.islandArt));
     for(const island of board.querySelectorAll('[data-destination-art]'))paintIsland(island,Number(island.dataset.destinationArt),true);
+    WQPixel.traveler(sprite,actor.dataset.variant);
+    if(document.documentElement.dataset.motion!=='off'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      let idle=0;
+      idleTimer=setInterval(()=>{
+        if(crossing?.isConnected)return;
+        idle++;
+        if(idle%15===0)actor.style.setProperty('--facing',idle%30===0?1:-1);
+        WQPixel.traveler(sprite,actor.dataset.variant,0,idle%13===0);
+      },240);
+    }
   }
-  return {zone,hud,dock,map,paint};
+  return {zone,hud,dock,map,paint,sail,traveling:()=>Boolean(crossing?.isConnected)};
 })();
 
+
+</script>
+  <script>
+/* Campaign progress and the local notification inbox (WordQuest save format v1). */
+globalThis.WQExpedition=(()=>{
+  const levels=[1,2,3,4,5,6];
+  const stops=new Set([...levels.map(n=>'world:'+n),...['arcade','speaking','review','wordbook','myhome','statistics','settings'].map(id=>'nav:'+id),'camp-log','backpack']);
+  const themes=[['溫馨田園','Cottage'],['自然森林','Woodland'],['海洋度假','Seaside'],['夢幻天空','Cloudscape'],['神秘探險','Ruins'],['奇幻王國','Aurora']];
+  const gifts=[['晨光花盆','Dawn Planter','flower','plant'],['森林蘑菇燈','Mushroom Lantern','lamp','lamp'],['星海貝殼','Starlight Shell','sound','shell'],['浮光星飾','Floating Star','star','crystal'],['古代石碑','Ancient Stele','map','stele'],['極光水晶','Aurora Crystal','star','crystal']];
+  const goods=[['田園藤椅','Cottage Chair','house','chair',24],['森林小樹苗','Woodland Sapling','leaf','plant',30],['海岸燈塔模型','Coast Lighthouse','lamp','stele',36],['雲朵沙發','Cloud Sofa','cloud','bed',42],['遺跡藏寶箱','Ruins Chest','chest','chest',48],['皇家書架','Royal Bookcase','book','shelf',54]];
+  const catalog=[...gifts.map(([zh,en,icon,art],i)=>['isle-gift-'+(i+1),zh,en,0,icon,i+1,art]),
+    ...goods.map(([zh,en,icon,art,price],i)=>['isle-shop-'+(i+1),zh,en,price,icon,i+1,art])];
+  const complete=(s,n)=>s.stages[n+'-5']===true;
+  const cleared=s=>levels.filter(n=>complete(s,n)).length;
+  const open=(s,n)=>s.expedition?.unlocked.includes(n)??n===1;
+  const unlock=(s,n)=>{
+    if(!levels.includes(n)||open(s,n))return false;
+    s.expedition.unlocked.push(n);
+    const id='isle-gift-'+n;
+    if(!s.items.includes(id))s.items.push(id);
+    return true;
+  };
+  function initialize(s,studied=[]){
+    if(typeof s.settings.barrage!=='boolean')s.settings.barrage=true;
+    const old=s.expedition;
+    const migrating=!Array.isArray(old?.unlocked);
+    const unlocked=levels.filter(n=>!migrating&&old.unlocked.includes(n));
+    const inbox=Array.isArray(old?.inbox)?old.inbox.filter(row=>row&&['key','zh','en','kind'].every(k=>typeof row[k]==='string')&&Number.isFinite(row.at)&&[1,2,3].includes(row.priority)).slice(0,50):[];
+    const homeLevel=levels.includes(old?.homeLevel)?old.homeLevel:1;
+    const pending=old?.pending, validPending=pending&&levels.includes(pending.from)&&complete(s,pending.from)&&[0,...levels].includes(pending.to)&&(pending.to===pending.from+1||pending.to===0&&cleared(s)===6);
+    s.expedition={unlocked,inbox,homeLevel,stop:stops.has(old?.stop)?old.stop:'world:'+s.profile.level,pending:validPending?{from:pending.from,to:pending.to,opened:Boolean(pending.opened)}:null};
+    unlock(s,1);
+    if(migrating){
+      for(const n of [...studied,s.profile.level,...levels.filter(n=>Object.keys(s.stages).some(id=>id.startsWith(n+'-')&&s.stages[id])||s.items.includes('world-'+n))])unlock(s,n);
+    }
+    for(const n of levels)if(complete(s,n))unlock(s,n+1);
+    if(s.expedition.stop.startsWith('world:')&&!open(s,+s.expedition.stop.slice(6)))s.expedition.stop='world:1';
+    if(cleared(s)===6)s.badges.expedition||=globalThis.WQ.dateKey();
+    return JSON.stringify(s.expedition)!==JSON.stringify(old);
+  }
+  function progress(s,n){
+    const to=n<6&&!complete(s,n+1)?n+1:null;
+    const opened=Boolean(to&&unlock(s,to));
+    const finale=cleared(s)===6&&!s.badges.expedition;
+    if(finale)s.badges.expedition=globalThis.WQ.dateKey();
+    if(finale||to)s.expedition.pending={from:n,to:finale?0:to,opened};
+    return {to,opened,finale};
+  }
+  const upgrade=s=>{
+    const next=s.expedition.homeLevel+1;
+    return {next,cost:(next-1)*30,required:next-1,available:next<=6&&cleared(s)>=next-1&&s.gold>=(next-1)*30};
+  };
+
+  let queue=[],active=null,timer;
+  function record(s,key,zh,en,{kind='info',priority=1,action='',cooldown=0}={}){
+    const now=Date.now(), inbox=s.expedition.inbox;
+    if(inbox.some(row=>row.key===key&&(!cooldown||now-row.at<cooldown)))return;
+    const row={key,zh,en,kind,priority,action,at:now};
+    inbox.unshift(row);if(inbox.length>50)inbox.pop();
+    if(s.settings.barrage!==false){
+      queue.push(row);queue.sort((a,b)=>b.priority-a.priority);if(queue.length>8)queue.length=8;
+    }
+  }
+  function reset(){queue=[];active=null;clearTimeout(timer);}
+  function display(root,s,L,E){
+    const box=root.querySelector('[data-expedition-toast]');
+    if(!box)return;
+    if(s.settings.barrage===false){reset();box.replaceChildren();return;}
+    if(!active&&queue.length){
+      active=queue.shift();
+      timer=setTimeout(()=>{active=null;display(root,s,L,E);},3300);
+    }
+    if(!active){box.replaceChildren();return;}
+    if(box.dataset.notice===String(active.at)+active.key&&box.firstElementChild)return;
+    box.dataset.notice=String(active.at)+active.key;
+    const label=E(L(active.zh,active.en));
+    box.innerHTML=active.action==='open-room-shop'?`<button type="button" data-action="open-room-shop">✦ ${label}</button>`:`<span>✦ ${label}</span>`;
+    box.dataset.priority=active.priority;
+  }
+  const badges={expedition:['光字群島守護者','Guardian of the Lumen Isles']};
+  return {levels,stops,themes,catalog,badges,complete,cleared,open,initialize,progress,upgrade,record,reset,display};
+})();
 
 </script>
   <script>
 /* Room coordinates are proportions of the scene, measured at each object's feet. */
 globalThis.WQRoom = (() => {
   const movable = new Set(['chair','plant','shelf','bed','lamp']);
+  const canPlace=id=>movable.has(id)||globalThis.WQExpedition?.catalog.some(row=>row[0]===id);
   const clamp = (value,min,max) => Math.max(min,Math.min(max,value));
   const point = (x,y) => ({x:clamp(x,.13,.87),y:clamp(y,.54,.92)});
   const valid = value => Number.isFinite(value?.x)&&Number.isFinite(value?.y);
@@ -1730,15 +1939,14 @@ globalThis.WQRoom = (() => {
       const id=room[slot];
       if(movable.has(id))layout[id]=point(.22+(slot%4)*.185,.57+Math.floor(slot/4)*.145);
     }
-    for(const id of movable){
-      const saved=room.placements?.[id];
-      if(valid(saved))layout[id]=point(saved.x,saved.y);
+    for(const [id,saved] of Object.entries(room.placements||{})){
+      if(canPlace(id)&&valid(saved))layout[id]=point(saved.x,saved.y);
     }
     return layout;
   }
 
   function update(room,id,location) {
-    if(!movable.has(id))return false;
+    if(!canPlace(id))return false;
     const layout=positions(room);
     if(location)layout[id]=point(location.x,location.y);
     else delete layout[id];
@@ -1751,26 +1959,28 @@ globalThis.WQRoom = (() => {
   function markup({S,L,E,P,B,scene,selected,furniture}) {
     const {room,profile}=S, layout=positions(room);
     const item=furniture.find(row=>row[0]===selected);
+    const resident=valid(room.resident)?point(room.resident.x,room.resident.y):point(.23,.68);
+    const theme=[1,2,3,4,5,6].includes(room.theme)?room.theme:0;
     const help=L('拖曳家具，或從商店選取已擁有的家具，再點地板。鍵盤可用 Enter 放置、方向鍵移動。','Drag furniture, or select an owned item and click the floor. Press Enter to place and use arrow keys to move.');
     const selection=item?L('已選取','Selected')+' · '+L(item[1],item[2]):L('尚未選取家具','No furniture selected');
     return `<section class="card cozy free-cozy">
-      <div class="free-room" data-room-scene data-wall="${Boolean(room.wall)}" data-floor="${Boolean(room.floor)}" ${selected?'data-placement-mode':''}>
+      <div class="free-room" data-room-scene data-wall="${Boolean(room.wall)}" data-floor="${Boolean(room.floor)}" data-theme-id="${theme}" data-home-level="${S.expedition?.homeLevel||1}" ${selected?'data-placement-mode':''}>
         <canvas width="320" height="200" class="free-room-art" aria-hidden="true"></canvas>
-        <div class="free-room-view" aria-hidden="true">${scene(profile.level)}</div>
+        <div class="free-room-view" aria-hidden="true">${scene(theme||profile.level)}</div>
         <button type="button" class="free-room-floor" id="room-floor" aria-label="${L('選取房間地板','Room floor')}" aria-describedby="room-help"></button>
-        <span class="free-room-residents" aria-hidden="true">${P('avatar',room.coat?'berry':profile.avatar)}${P('pet',profile.pet)}${room.petbow?'<i>♥</i>':''}</span>
-        ${furniture.map(([id,zh,en])=>{
+        <span class="free-room-residents" aria-hidden="true" style="left:${resident.x*100}%;top:${resident.y*100}%;z-index:${depth(resident.y)}">${P('avatar',room.coat?'berry':profile.avatar)}${P('pet',profile.pet)}${room.petbow?'<i>♥</i>':''}<b class="room-reaction"></b></span>
+        ${furniture.map(([id,zh,en,,,level,art])=>{
           const loc=layout[id];
           if(!loc||!S.items.includes(id))return '';
-          return `<button type="button" class="room-piece piece-${id}" id="room-piece-${id}" data-piece="${id}" aria-label="${E(L(zh,en))}" aria-pressed="${selected===id}"
+          return `<button type="button" class="room-piece piece-${art||id}" id="room-piece-${id}" data-piece="${id}" data-art="${art||id}" data-palette="${level||0}" aria-label="${E(L(zh,en))}" aria-pressed="${selected===id}"
             style="left:${loc.x*100}%;top:${loc.y*100}%;z-index:${depth(loc.y)}"><canvas width="64" height="64" aria-hidden="true"></canvas></button>`;
         }).join('')}
       </div>
-      <div class="free-room-actions"><span aria-live="polite">${E(selection)}</span>${selected&&layout[selected]?B('room-remove:'+selected,L('收起家具','Put away'),'tiny'):''}</div>
+      <div class="free-room-actions"><span aria-live="polite" data-room-status>${E(selection)}</span>${selected&&layout[selected]?`<div>${B('room-interact',L('互動','Interact'),'tiny')} ${B('room-remove:'+selected,L('收起家具','Put away'),'tiny')}</div>`:''}</div>
       <p id="room-help" class="muted">${help}</p></section>`;
   }
 
-  function paintRoom(canvas,peach,forest) {
+  function paintRoom(canvas,peach,forest,theme,level) {
     const ctx=canvas.getContext('2d');
     const box=(x,y,w,h,color)=>{ctx.fillStyle=color;ctx.fillRect(x,y,w,h);};
     const shape=(corners,color)=>{
@@ -1778,13 +1988,15 @@ globalThis.WQRoom = (() => {
       for(const corner of corners.slice(1))ctx.lineTo(...corner);
       ctx.closePath();ctx.fill();
     };
-    const back=peach?'#ecc2b7':'#f4dfbb', side=peach?'#ce9f97':'#d6b38e';
-    const planks=forest?['#9ca680','#899672','#a9af86']:['#cca47b','#bc906a','#d5b089'];
+    const palettes=[null,['#f4dfbb','#d6b38e','#f7e8ca','#cca47b','#bc906a','#d5b089'],['#ccd9ae','#a3b481','#dce5bd','#9ca680','#899672','#a9af86'],['#bee3e1','#91b7b8','#d5f1e9','#dbc298','#ccad81','#e6cba3'],['#d4ddec','#a7b7d7','#e2eafa','#a5b8d6','#91a7c5','#bccae1'],['#dcc5a0','#b4997e','#e8d4b4','#bd9278','#a77d66','#caa18b'],['#d5cbe6','#aa9abc','#e4d9ef','#8d91b3','#797fa1','#a4a2c5']];
+    const colors=palettes[theme]||palettes[1];
+    const back=peach?'#ecc2b7':colors[0], side=peach?'#ce9f97':colors[1];
+    const planks=forest?['#9ca680','#899672','#a9af86']:colors.slice(3);
     box(0,0,320,200,'#634c42');
     box(30,10,260,94,back);
     shape([[0,0],[30,12],[30,104],[0,130]],side);
     shape([[320,0],[290,12],[290,104],[320,130]],side);
-    for(let x=36;x<288;x+=16){box(x,17,2,82,peach?'#f1cec5':'#f7e8ca');}
+    for(let x=36;x<288;x+=16){box(x,17,2,82,peach?'#f1cec5':colors[2]);}
     shape([[30,101],[290,101],[320,127],[320,200],[0,200],[0,127]],planks[0]);
     for(let row=0;row<8;row++){
       const y=101+Math.round(99*(row/8)**1.4), end=101+Math.round(99*((row+1)/8)**1.4);
@@ -1806,10 +2018,14 @@ globalThis.WQRoom = (() => {
     box(234,38,24,28,'#89634d');box(237,41,18,21,'#f2deb8');
     box(244,46,3,10,'#678267');box(241,47,9,3,'#d78c75');
     box(31,11,258,6,'#a57957');box(32,12,256,2,'#bf986f');
+    for(let i=1;i<level;i++){
+      const x=38+i*40;
+      box(x,16,1,10,'#907055');box(x-2,24,5,5,'#a77853');box(x-1,24,3,3,'#ffe0a3');
+    }
     box(0,198,320,2,'#90694f');
   }
 
-  function paintPiece(canvas,id) {
+  function paintPiece(canvas,id,palette) {
     const ctx=canvas.getContext('2d');
     const box=(x,y,w,h,color)=>{ctx.fillStyle=color;ctx.fillRect(x,y,w,h);};
     const edge='#56443f', wood='#855d48', gold='#ca9b66', light='#ecc58b';
@@ -1838,26 +2054,66 @@ globalThis.WQRoom = (() => {
       case 'lamp':
         shadow(19,52,26);box(22,51,20,5,wood);box(30,24,4,29,gold);
         box(25,12,14,4,edge);box(22,16,20,9,edge);box(18,25,28,4,edge);
-        box(25,16,14,7,'#efbc68');box(22,22,20,4,'#f7d990');box(31,17,5,8,'#fff0b7');break;
+        box(25,16,14,7,palette===2?'#bd6262':'#efbc68');box(22,22,20,4,'#f7d990');box(31,17,5,8,'#fff0b7');break;
+      case 'shell':
+        shadow(14,53,39);box(20,46,26,9,'#b1857b');box(15,32,36,16,'#d7a896');box(20,27,27,18,'#edc8a7');
+        for(let i=0;i<4;i++)box(21+i*7,33+i%2*3,3,11,'#fff2d4');break;
+      case 'stele':
+        shadow(12,53,43);box(16,49,33,8,edge);box(21,17,24,34,palette===3?'#aa7461':'#86736a');box(24,14,18,33,'#cbb297');
+        box(28,26,10,2,'#fff1b0');box(30,23,2,10,'#fff1b0');box(27,38,13,2,'#e2c795');break;
+      case 'crystal':
+        shadow(13,54,39);box(18,50,29,7,edge);box(25,24,16,26,palette===6?'#7daea9':'#a89cc7');box(29,16,8,34,'#d4ece4');box(32,25,8,19,'#a2c9c7');break;
+      case 'chest':
+        shadow(11,53,44);box(13,33,41,23,edge);box(17,29,33,19,wood);box(17,44,33,8,gold);box(29,39,9,11,light);break;
     }
   }
 
-  function mount(root,{selected,select,place}) {
+  function mount(root,{selected,select,place,residentChanged,motion,L}) {
     const stage=root.querySelector('[data-room-scene]');
     if(!stage)return;
     const backdrop=stage.querySelector('.free-room-art');
-    paintRoom(backdrop,stage.dataset.wall==='true',stage.dataset.floor==='true');
+    paintRoom(backdrop,stage.dataset.wall==='true',stage.dataset.floor==='true',+stage.dataset.themeId,+stage.dataset.homeLevel);
     const floor=stage.querySelector('.free-room-floor');
     const positions=new Map();
     for(const item of stage.querySelectorAll('[data-piece]')){
-      paintPiece(item.firstElementChild,item.dataset.piece);
+      paintPiece(item.firstElementChild,item.dataset.art,+item.dataset.palette);
       positions.set(item,{x:parseFloat(item.style.left)/100,y:parseFloat(item.style.top)/100});
     }
     let drag;
     const target=(event,rect)=>({x:(event.clientX-rect.left)/rect.width,y:(event.clientY-rect.top)/rect.height});
     const move=(item,{x,y})=>{item.style.left=x*100+'%';item.style.top=y*100+'%';item.style.zIndex=depth(y);};
+    const resident=stage.querySelector('.free-room-residents'), avatar=resident.querySelector('canvas');
+    let walking=0, walkTarget;
+    function walk(loc,after){
+      const to=point(loc.x,loc.y), from={x:parseFloat(resident.style.left)/100,y:parseFloat(resident.style.top)/100};
+      const finish=()=>{move(resident,to);WQPixel.traveler(avatar,avatar.dataset.variant);residentChanged(to);after?.();};
+      cancelAnimationFrame(walking);walkTarget=to;
+      if(!motion())return finish();
+      const start=performance.now();
+      avatar.style.transform=to.x<from.x?'scaleX(-1)':'';
+      const frame=now=>{
+        if(!stage.isConnected||walkTarget!==to)return;
+        const t=Math.min(1,(now-start)/460);
+        move(resident,{x:from.x+(to.x-from.x)*t,y:from.y+(to.y-from.y)*t});
+        WQPixel.traveler(avatar,avatar.dataset.variant,1+Math.floor(t*6));
+        if(t<1)walking=requestAnimationFrame(frame);else finish();
+      };
+      walking=requestAnimationFrame(frame);
+    }
     floor.addEventListener('click',event=>{
-      if(selected)place(selected,event.detail?target(event,backdrop.getBoundingClientRect()):point(.5,.73));
+      const loc=event.detail?target(event,backdrop.getBoundingClientRect()):point(.5,.73);
+      if(selected)place(selected,loc);else walk(loc);
+    });
+    root.querySelector('[data-action="room-interact"]')?.addEventListener('click',()=>{
+      const item=[...positions.keys()].find(node=>node.dataset.piece===selected);
+      if(!item)return;
+      const loc=positions.get(item);
+      walk({x:loc.x+(loc.x>.55?-.13:.13),y:loc.y+.04},()=>{
+        resident.querySelector('.room-reaction').textContent='♥';
+        const kind=item.dataset.art;
+        root.querySelector('[data-room-status]').textContent=kind==='shelf'?L('翻開書架上的一本書。','You open a book from the shelf.'):kind==='chair'||kind==='bed'?L('冒險者在這裡休息了一下。','Your adventurer takes a little rest.'):L('冒險者仔細欣賞這件家具。','Your adventurer admires the decoration.');
+        setTimeout(()=>{resident.querySelector('.room-reaction').textContent='';},1400);
+      });
     });
     stage.addEventListener('click',event=>{
       const item=event.target.closest('[data-piece]');
@@ -2469,9 +2725,13 @@ const app=document.querySelector('#app'), C=globalThis.WQ, G=globalThis.WQConten
 const portable=globalThis.WQPortable;
 const rpg=globalThis.WQRPG;
 const game=globalThis.WQGameScreen;
+const expedition=globalThis.WQExpedition;
 const roomEditor=globalThis.WQRoom;
+const catalog=expedition?[...G.furniture,...expedition.catalog]:G.furniture;
+const badges=expedition?{...G.badges,...expedition.badges}:G.badges;
 const startup=globalThis.WQStartup;
 let narration=null;
+let progressTimer, hoverAt=0;
 const nav=[['home','首頁','Home','house'],['adventure','冒險地圖','Adventure','map'],['arcade','遊戲中心','Arcade','puzzle'],['speaking','AI 口說教室','AI Speaking Room','sound'],['review','每日複習','Review','leaf'],['wordbook','單字圖鑑','Wordbook','book'],['myhome','我的家園','My Home','flower'],['statistics','學習紀錄','Statistics','star'],['settings','系統設定','Settings','gear']];
 const modes=new Map(G.modes.map(row=>[row[0],row]));
 const stageData=[['出發前夕','First Steps','flash',6],['字母小徑','Letter Trail','puzzle',6],['旅人驛站','Traveler’s Rest','context',6],['記憶泉水','Memory Spring','review',6],['林間對決','Skill Clearing','match',6],['守護者試煉','Guardian Trial','boss',8]];
@@ -2507,6 +2767,9 @@ function index(){
   for(const w of all){if(!Object.hasOwn(G.topics,w.topic||''))w.topic=G.topic(w);w.supplement=G.supplements[C.normalized(w.forms[0]||w.word)]||{};}
   for(const w of words) for(const form of w.forms) if(!byForm.has(C.normalized(form))) byForm.set(C.normalized(form),w);
 }
+function initializeExpedition(){
+  return expedition?.initialize(S,[...new Set(Object.keys(S.stats).map(id=>byId.get(id)?.level).filter(Boolean))]);
+}
 const valid=state=>C.validBackup({format:'WordQuest',version:1,state})&&validLibrary(state);
 function validLibrary(state){
   const history=state.libraryHistory, undo=state.libraryUndo;
@@ -2522,7 +2785,7 @@ async function boot(){
   if(startup){
     startup.step('檢查遊戲資料');
     if(!Array.isArray(pack?.words)||!pack.words.length)throw Error('內建單字庫未載入。');
-    if(!rpg||!game||!globalThis.WQPixel||!globalThis.WQLibraryUI||!globalThis.WQLibrary||!globalThis.WQBrowserSpeaking)
+    if(!rpg||!game||!expedition||!roomEditor||!globalThis.WQPixel||!globalThis.WQLibraryUI||!globalThis.WQLibrary||!globalThis.WQBrowserSpeaking)
       throw Error('缺少遊戲場景、圖書館或口說模組。');
     startup.step('讀取本機存檔與單字庫');
   }
@@ -2541,9 +2804,11 @@ async function boot(){
   if(startup&&!startup.active()){db?.close();return;}
   startup?.step('建立遊戲場景');
   revision=S.revision||0;world=S.profile.level;scope=String(world);index();
+  if(initializeExpedition()&&S.started)save();
   const hash=location.hash.slice(1);if(nav.some(row=>row[0]===hash))route=hash;
   render();app.setAttribute('aria-busy','false');
   if(!S.started) showDialog('profile');
+  else if(game?.zone(route)&&S.expedition?.pending)progressTimer=setTimeout(continueExpedition,450);
   startup?.ready();
 }
 function say(text){status=text;const el=document.querySelector('#status');if(el)el.textContent=text;}
@@ -2581,6 +2846,7 @@ function paint(root=app){
   actorTimer=setInterval(()=>{if(!document.hidden)WQPixel.actors(actors,S.profile,++frame);},180);
 }
 function render(focus=false){
+  clearTimeout(progressTimer);
   const active=document.activeElement, sel=active?.id?`#${CSS.escape(active.id)}`:'';
   const previousAction=active?.dataset.action;
   const selection=active?.type==='search'?[active.selectionStart,active.selectionEnd]:null;
@@ -2598,7 +2864,7 @@ function render(focus=false){
     ${game.hud({S,L,E,P,C})}<main id="main" tabindex="-1" class="game-main ${atlas?'game-map-main':pr?'game-battle':'game-panel'}">
       ${warningText}${atlas?game.map({S,L,P,counts,worlds:G.worlds,nav,B}):
         `${rpg.sceneMarkup(route,S,L,S.profile.level)}<div class="game-content ${pr?'game-question':''}">${main()}</div>`}
-      ${stats(atlas?'game-notice':'status-message')}</main>${game.dock(route,L,P)}<dialog id="dialog"></dialog>`:
+      ${stats(atlas?'game-notice':'status-message')}</main>${game.dock(route,L,P)}<div class="expedition-toast" data-expedition-toast aria-live="polite"></div><dialog id="dialog"></dialog>`:
     `<a class="skip" href="#main">${L('跳到內容','Skip to content')}</a>
     <aside class="sidebar" aria-label="${L('主要導覽','Main navigation')}">
       <a class="brand" href="#home" data-action="nav:home"><span class="brand-mark">${P('leaf')}</span><span>${rpg?'Word Adventure':'WordQuest'}<small>${rpg?L('單字冒險物語','THE PALE TIDE'):L('像素單字冒險','VOCABULARY ADVENTURE')}</small></span></a>
@@ -2614,7 +2880,9 @@ function render(focus=false){
         ${rpg?`<div class="rpg-hud"><span><small>${L('今日任務','Daily quest')}</small><b>${today().new||0} / ${S.settings.goal}</b></span><span><small>${L('已學習','Studied')}</small><b>${Object.keys(S.stats).length}</b></span><span><small>${L('已熟練','Mastered')}</small><b>${Object.values(S.stats).filter(C.mastered).length}</b></span><span><small>${L('成就','Badges')}</small><b>${Object.keys(S.badges).length}</b></span><span class="rpg-xp"><small>LV. ${C.rank(S.xp)} · ${S.xp%100}/100 XP</small><i><b data-rpg-xp style="width:${S.xp%100}%"></b></i></span></div>${rpg.sceneMarkup(route,S,L,route==='adventure'?world:S.profile.level)}`:''}
         ${main()}<p id="status" class="status-message" role="status">${E(status)}</p></main></div><dialog id="dialog"></dialog>`;
   paint();
-  roomEditor?.mount(app,{selected:furniture,select:id=>action('selectitem:'+id),place:placeFurniture});
+  expedition?.display(app,S,L,E);
+  roomEditor?.mount(app,{selected:furniture,select:id=>action('selectitem:'+id),place:placeFurniture,
+    motion:motionOn,L,residentChanged:position=>{S.room.resident=position;save();}});
   if(game)game.paint(app,S.settings.dark);
   if(rpg)rpg.mount(app,S,route,route==='adventure'?world:S.profile.level,L,C.rank);
   if(rpg&&route==='speaking')globalThis.WQBrowserSpeaking.mount(app,L,speak);
@@ -2631,6 +2899,7 @@ function render(focus=false){
   }
   clearInterval(clock);
   if(pr&&S.session?.deadline&&!S.session.done){tick();clock=setInterval(tick,1000);}
+  if(S.started&&S.expedition?.pending&&pr&&S.session?.done)progressTimer=setTimeout(continueExpedition,2300);
 }
 function go(next){
   if(next==='practice'){q=null;result=null;mark=Date.now();}
@@ -2638,6 +2907,38 @@ function go(next){
   route=next;status='';dialogType=null;detailId=null;
   if(next!=='practice')history.replaceState(null,'','#'+next);
   render(true);window.scrollTo(0,0);
+}
+function notice(key,zh,en,options){expedition?.record(S,key,zh,en,options);}
+function sailTo(stop,arrive,unlock=false){
+  const board=app.querySelector('[data-atlas]');
+  if(!board||game.traveling())return;
+  game.sail(board,stop,S.settings.motion,()=>{
+    S.expedition.stop=stop;
+    save();arrive();
+  },unlock);
+}
+function continueExpedition(){
+  const pending=S.expedition?.pending;
+  if(!pending||game.traveling())return;
+  go('adventure');
+  if(!pending.to){
+    app.querySelector('.atlas-board').dataset.finale='';
+    const reveal=()=>{S.expedition.pending=null;save();showDialog('expedition-finale');};
+    if(S.settings.motion&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      const board=app.querySelector('.atlas-board');
+      setTimeout(()=>{if(board.isConnected)reveal();},900);
+    }else reveal();
+    return;
+  }
+  sailTo('world:'+pending.to,()=>{
+    const reward=catalog.find(row=>row[0]==='isle-gift-'+pending.to);
+    S.expedition.pending=null;
+    world=pending.to;
+    narration={intro:true,step:0,lines:[
+      ['伊芙','Eve',`歡迎來到${G.worlds[world-1][0]}！`+(pending.opened?`你的限定家園禮物是${reward[1]}，已放進收藏。`:'下一段試煉已準備好了。'),`Welcome to ${G.worlds[world-1][1]}! `+(pending.opened?`Your ${reward[2]} is now in your home collection.`:'Your next trial is ready.')],
+      ...rpg.conversation('world',world).map(line=>['伊芙','Eve',...line.slice(2)])]};
+    save();dialogType='narration';render(true);
+  },pending.opened);
 }
 function metric(label,value,icon){
   return `<div class="card metric">${P(icon)}<div><span>${label}</span><strong>${value}</strong></div></div>`;
@@ -2723,6 +3024,7 @@ function start(mode,values,config={}){
   if(!available.length){say(L('這個範圍目前沒有可用的題目。','No questions are available for this selection.'));return false;}
   const ids=config.ids||available.slice(0,count).map(w=>w.id);
   S.session={mode,ids,pool:mode==='endless'?available.map(w=>w.id):[],i:0,offset:0,right:0,wrong:0,combo:0,attempts:{},done:false,
+    ...(expedition?{earnedXP:0,earnedGold:0}:{}),
     boss:mode==='boss'?Math.min(8,ids.length):0,deadline:config.minutes?Date.now()+config.minutes*60000:0,
     stage:config.stage||'',world:config.world||S.profile.level,bossMax:mode==='boss'?Math.min(8,ids.length):0,
     story:config.story??-1,frozen:null,feedback:null,origin:route};
@@ -2829,6 +3131,7 @@ function practice(){
     <div class="companion cheer">${P('avatar',S.profile.avatar)}${P('pet',S.profile.pet)}${P('star')}</div>
     <h1>${L('這段旅程完成了！','Quest complete!')}</h1>
     <div class="summary-kpis">${metric(L('答對或熟悉','Correct or familiar'),s.right,'star')}${metric(L('待加強','Needs practice'),s.wrong,'leaf')}</div>
+    ${expedition&&Number.isFinite(s.earnedXP)&&Number.isFinite(s.earnedGold)?`<p class="expedition-earnings">${s.partialRewards?L('續玩後所得','Earned since resuming')+' · ':''}+${s.earnedXP} XP · +${s.earnedGold} ${L('金幣','coins')}${s.stage&&S.stages[s.stage]&&!s.stage.startsWith('daily')?` · ${L('關卡寶箱可領取','Stage chest available')}`:''}</p>`:''}
     <div class="actions">${B(game&&s.stage&&!s.stage.startsWith('daily')?'game-return-world':'nav:'+(s.stage&&!s.stage.startsWith('daily')?'adventure':'home'),L('返回旅程','Return to adventure'),'primary')}${B('nav:review',L('前往每日複習','Go to daily review'))}</div></section>`;
   const item=questionState(), w=item&&byId.get(item.id);
   if(!w)return `<p>${L('題目已不存在。','This question is unavailable.')}</p>${B('nav:arcade',L('回遊戲中心','Back to Arcade'))}`;
@@ -2909,13 +3212,36 @@ function feedback(item,w){
     ${B('next',kind==='story'&&!good?L('再試一次','Try again'):L('繼續','Continue'),'primary','id="next-question"')}</div>`;
 }
 function attempt(w,kind,good,answer,expected,rating=null){
-  return C.activity(S,w.id,{kind,ok:good,rating,hint:q.hint,elapsed:Date.now()-mark,answer,expected,
+  const rank=C.rank(S.xp), previousGold=S.gold, oldBadges=new Set(Object.keys(S.badges)), dailyBefore=today().new||0;
+  const earned=C.activity(S,w.id,{kind,ok:good,rating,hint:q.hint,elapsed:Date.now()-mark,answer,expected,
     explanation:kind==='story'?q.story[0]:q.cloze?.example.en||w.definition,mixed:['daily','mixed','boss','endless'].includes(S.session.mode)});
+  if(expedition){
+    const s=S.session;
+    if(!Number.isFinite(s.earnedXP)&&s.right+s.wrong>0)s.partialRewards=true;
+    s.earnedXP=(Number.isFinite(s.earnedXP)?s.earnedXP:0)+earned.xp;
+    s.earnedGold=(Number.isFinite(s.earnedGold)?s.earnedGold:0)+earned.gold;
+    const newRank=C.rank(S.xp);
+    if(newRank>rank)notice('rank-'+newRank,`LEVEL UP！冒險者 Lv. ${newRank}`,`LEVEL UP! Adventurer Lv. ${newRank}`,{kind:'level',priority:3});
+    else if(S.xp%100>=90&&(S.xp-earned.xp)%100<90)notice('near-rank-'+newRank,`再取得 ${100-S.xp%100} XP 即可升級！`,`${100-S.xp%100} XP until your next level!`);
+    if(dailyBefore<S.settings.goal&&(today().new||0)>=S.settings.goal)notice('daily-'+C.dateKey(),'今日學習任務已完成！','Daily study goal complete!',{priority:2});
+    for(const id of Object.keys(S.badges))if(!oldBadges.has(id)&&id!=='daily'&&badges[id])notice('badge-'+id,'獲得成就：'+badges[id][0],'Achievement: '+badges[id][1],{kind:'badge',priority:2});
+    if(C.streak(S.days)>=7)notice('seven-days','連續學習 7 天！','Seven-day study streak!',{kind:'badge',priority:2});
+    checkHomeRewards(previousGold);
+  }
+  return earned;
 }
 function combo(good){
   const s=S.session;
   s.combo=good?s.combo+1:0;S.best=Math.max(S.best,s.combo);
   if(s.combo>=5&&!S.badges.combo) S.badges.combo=C.dateKey();
+  if(s.combo>=5&&s.combo%5===0)notice('combo-'+s.combo,`連續答對 ${s.combo} 題！COMBO ×${s.combo}`,`${s.combo} correct in a row! COMBO ×${s.combo}`,{cooldown:60000,priority:2});
+}
+function checkHomeRewards(before){
+  if(!expedition)return;
+  const item=catalog.find(([id,,,cost,,level])=>cost>before&&cost<=S.gold&&!S.items.includes(id)&&(!level||expedition.open(S,level)));
+  if(item)notice('afford-'+item[0],`金幣足夠購買${item[1]}了！`,`You can now afford the ${item[2]}!`,{cooldown:86400000,action:'open-room-shop'});
+  const up=expedition.upgrade(S);
+  if(up.available)notice('home-ready-'+up.next,`小屋可以升至 Lv. ${up.next}！`,`Your home can reach Lv. ${up.next}!`,{action:'open-room-shop',priority:2});
 }
 function answer(good,chosen,rating=null){
   if(result||!q)return;
@@ -2932,7 +3258,7 @@ function answer(good,chosen,rating=null){
     }
   }
   combo(good);
-  rpg?.fx(good?'correct':'wrong',{combo:s.combo});
+  rpg?.fx(good?'correct':'wrong',{combo:s.combo,xp:earned.xp,gold:earned.gold});
   s.feedback={...earned,answer:chosen};result=s.feedback;save();tone(good);render();
   if(rpg&&S.settings.sound&&C.rank(S.xp)>rankBefore)melody([[523,.09],[659,.09],[784,.11],[1046,.28]]);
   if(good&&S.badges.daily===C.dateKey()) document.querySelector('.feedback .companion')?.classList.add('cheer');
@@ -2948,18 +3274,36 @@ function pair(id){
     q.matched.push(id);s.right++;combo(true);q.value=L('配對成功！','Match found!');
     if(q.matched.length===q.left.length)s.feedback={...earned,answer:''};
   }else{s.wrong++;combo(false);q.value=L('再找找看，這兩張的意思不同。','Try again. These tiles have different meanings.');}
-  rpg?.fx(good?'correct':'wrong',{combo:s.combo});tone(good);save();render();
+  rpg?.fx(good?'correct':'wrong',{combo:s.combo,xp:earned.xp,gold:earned.gold});tone(good);save();render();
   if(s.feedback)document.querySelector('#next-question')?.focus({preventScroll:true});
 }
 function finish(){
   const s=S.session;
   if(s.done)return;
   s.done=true;s.feedback=null;
+  const firstClear=typeof s.stage==='string'&&s.stage&&!S.stages[s.stage];
+  const island=G.worlds[s.world-1]?s.world:S.profile.level;
   if(s.stage&&s.right>0&&(!s.boss)&&(s.i>=s.ids.length||s.mode==='boss'))S.stages[s.stage]=true;
   if(s.mode==='boss'&&s.boss===0){
     const item='world-'+(s.world||S.profile.level);
     if(!S.items.includes(item))S.items.push(item);
     S.badges.boss||=C.dateKey();
+    notice('boss-'+island,'成功擊敗'+G.worlds[island-1][2]+'！','Defeated the '+G.worlds[island-1][3]+'!',{kind:'badge',priority:2,cooldown:60000});
+  }
+  if(expedition&&firstClear&&S.stages[s.stage]){
+    if(s.stage.endsWith('-5')){
+      const {to,opened,finale}=expedition.progress(S,island);
+      if(opened){
+        const gift=catalog.find(row=>row[0]==='isle-gift-'+to);
+        const stock=catalog.find(row=>row[0]==='isle-shop-'+to);
+        notice('isle-'+to,`${G.worlds[to-1][0]}解鎖！獲得${gift[1]}，商店上架${stock[1]}。`,`${G.worlds[to-1][1]} unlocked! Received ${gift[2]}. New stock: ${stock[2]}.`,{kind:'unlock',priority:3,action:'open-room-shop'});
+      }
+      if(finale)notice('finale','光字群島全數通關！','All Lumen Isles completed!',{kind:'badge',priority:3});
+      checkHomeRewards(S.gold);
+    }else if(!s.stage.startsWith('daily')&&s.world<6&&!expedition.open(S,s.world+1)){
+      const left=stageData.filter((_,i)=>!S.stages[s.world+'-'+i]).length;
+      notice('stage-'+s.stage,`距離下一座島嶼還有 ${left} 個關卡。`,`${left} stages left before the next island.`,{kind:'quest'});
+    }
   }
   if(s.right>0)rpg?.fx('victory');
   q=null;result=null;save();
@@ -3028,6 +3372,15 @@ function placeFurniture(id,location){
   if(!S.items.includes(id)||!roomEditor.update(S.room,id,location))return;
   furniture=location?id:'';
   save();render();
+  if(location)app.querySelector('#room-piece-'+id)?.animate?.([{opacity:.65},{opacity:1}],{duration:motionOn()?270:0});
+}
+function motionOn(){return S.settings.motion&&!matchMedia('(prefers-reduced-motion: reduce)').matches;}
+function homeShop(){
+  if(!expedition)return '';
+  const level=S.expedition.homeLevel, up=expedition.upgrade(S);
+  return `<div class="expedition-home"><strong>${L('小屋等級','Home level')} ${level} / 6</strong>
+    ${up.next<=6?`<p>${L('升級條件','Upgrade requirements')} · ${L('通關','Clear')} ${up.required} ${L('座島','islands')} · ${up.cost} ${L('金幣','coins')}</p>${B('upgrade-home',L('升級小屋','Upgrade home'),'tiny',up.available?'':'disabled')}`:''}
+    <label>${L('房間主題','Room theme')} <select id="roomTheme">${select(0,L('原版小屋','Original room'),S.room.theme||0)}${expedition.themes.map(([zh,en],i)=>select(i+1,L(zh,en)+(expedition.open(S,i+1)?'':' 🔒'),S.room.theme||0)).join('')}</select></label></div>`;
 }
 function myhome(){
   const title=heading(L('我的家園','My Home'),L('用冒險獲得的金幣佈置小屋，看看字彙如何長成花園。','Spend adventure coins to decorate your room and grow a vocabulary garden.'));
@@ -3041,10 +3394,11 @@ function myhome(){
     <div class="garden-grid">${data.slice(page*24,page*24+24).map(w=>{const g=C.growth(st(w));return `<button class="plant" data-action="detail:${w.id}">${P(g<3?'leaf':'flower','','grow-'+g)}<strong>${E(w.word)}</strong><small>${stages[g]}</small></button>`;}).join('')}</div></div><div class="actions pagination">${B('bookpage:'+(page-1),L('上一頁','Previous'),'secondary',page===0?'disabled':'')}<span>${page+1} / ${pages}</span>${B('bookpage:'+(page+1),L('下一頁','Next'),'secondary',page+1>=pages?'disabled':'')}</div>`;
   }
   if(homeTab==='items')return title+tabs+`<div class="card collection">${section(L('稱號與成就','Titles and badges'))}
-    ${Object.keys(S.badges).length?`<div class="collect-grid">${Object.entries(S.badges).map(([id,date])=>G.badges[id]?`<div>${P('star')}<strong>${L(...G.badges[id])}</strong><small>${E(date)}</small></div>`:'').join('')}</div>`:`<p>${L('完成第一次練習即可取得成就。','Finish your first practice to earn a badge.')}</p>`}
+    ${Object.keys(S.badges).length?`<div class="collect-grid">${Object.entries(S.badges).map(([id,date])=>badges[id]?`<div>${P('star')}<strong>${L(...badges[id])}</strong><small>${E(date)}</small></div>`:'').join('')}</div>`:`<p>${L('完成第一次練習即可取得成就。','Finish your first practice to earn a badge.')}</p>`}
+    ${expedition?section(L('島嶼限定收藏','Island collection'))+`<div class="collect-grid">${expedition.catalog.map(([id,zh,en,,icon,level])=>`<div class="${S.items.includes(id)?'':'unowned'}">${P(icon)}<strong>${L(zh,en)}</strong><small>${S.items.includes(id)?L('已取得','Collected'):L('來源','Source')+' · '+worldName(level)}</small></div>`).join('')}</div>`:''}
     ${section(L('世界收藏','World collection'))}<div class="collect-grid">${G.worlds.map((w,i)=>`<div class="${S.items.includes('world-'+(i+1))?'':'unowned'}">${P(w[6])}<strong>${L(w[4],w[5])}</strong><small>${S.items.includes('world-'+(i+1))?L('已取得','Collected'):L('擊敗守護者取得','Earn by defeating the guardian')}</small></div>`).join('')}</div></div>`;
   const placed=id=>G.furniture.find(row=>row[0]===id), room=S.room;
-  const interior=roomEditor?roomEditor.markup({S,L,E,P,B,scene,selected:furniture,furniture:G.furniture}):`<section class="card cozy">${section(L('角色小屋','Cozy Room'))}
+  const interior=roomEditor?roomEditor.markup({S,L,E,P,B,scene,selected:furniture,furniture:catalog}):`<section class="card cozy">${section(L('角色小屋','Cozy Room'))}
     <div class="room ${room.wall?'peach-wall':''} ${room.floor?'forest-floor':''}"><div class="room-window">${scene(S.profile.level)}</div>
     <div class="room-cells">${R(12).map(i=>{
       const item=placed(room[i]),name=item?L(item[1],item[2]):L('空位','Empty');
@@ -3053,8 +3407,9 @@ function myhome(){
     <p class="muted">${L('選取已購物品後，點選小屋位置放置。點選已放置物件可收起。','Select an owned item and choose a position. Select a placed item to put it away.')}</p>
     <p>${furniture?L('已選取','Selected')+' · '+L(...placed(furniture).slice(1,3)):L('尚未選取物品','No item selected')}</p></section>`;
   return title+tabs+`<div class="room-layout ${roomEditor?'free-home':''}">${interior}
-    <section class="card store">${section(L('家具商店','Furniture shop'))}<div class="store-list">${G.furniture.map(([id,zh,en,cost,icon])=>{
+    <section class="card store" id="room-shop" tabindex="-1">${section(L('家具商店','Furniture shop'))}${homeShop()}<div class="store-list">${catalog.map(([id,zh,en,cost,icon,level])=>{
       const owned=S.items.includes(id),special=['coat','petbow','wall','floor'].includes(id);
+      if(level&&!owned&&(!expedition.open(S,level)||!cost))return `<div class="room-locked-item">${P(icon)}<strong>${L(zh,en)}<small>${L('解鎖','Unlock')} ${worldName(level)}</small></strong><span aria-hidden="true">🔒</span></div>`;
       return `<div>${P(icon)}<strong>${L(zh,en)}</strong>${owned?B((special?'decorate:':'selectitem:')+id,special&&room[id]?L('收起','Remove'):L('使用','Use'),id===furniture?'primary':'tiny'):B('buy:'+id,`${cost} ${L('金幣','coins')}`,'tiny',S.gold<cost?'disabled':'')}</div>`;
     }).join('')}</div></section></div>`;
 }
@@ -3087,7 +3442,7 @@ function settings(){
     ${B('profile',L('編輯冒險者','Edit adventurer'))}</section>
     <section class="card">${section(L('顯示與無障礙','Display and accessibility'))}<label>${L('介面語言','Interface language')} <select id="lang">${select('zh','繁體中文',S.settings.lang)}${select('en','English',S.settings.lang)}</select></label>
     <label>${L('字體大小','Text size')} <select id="font">${[90,100,110,125,140].map(size=>select(size,size+'%',S.settings.font)).join('')}</select></label>
-    ${switcher('dark',L('像素星空深色模式','Pixel night mode'))}${switcher('motion',L('動畫效果','Animations'))}</section>
+    ${switcher('dark',L('像素星空深色模式','Pixel night mode'))}${switcher('motion',L('動畫效果','Animations'))}${expedition?switcher('barrage',L('通知彈幕','Game notifications')):''}</section>
     <section class="card">${section(L('聲音','Sound'))}${switcher('sound',L('答題音效','Answer sounds'))}${switcher('music',L('背景音樂','Background music'))}
     <label>${L('英文語音','English voice')} <select id="voice">${select('en-US',L('美式英語','US English'),S.settings.voice)}${select('en-GB',L('英式英語','UK English'),S.settings.voice)}</select></label>
     ${B('voicesample',L('試聽語音','Play voice sample'))}</section>
@@ -3199,6 +3554,17 @@ function drawDialog(){
   }else if(dialogType==='game-world'){
     title=worldName(world);
     body=`<div class="game-world-art">${scene(world)}</div><div class="actions">${B('narrate:world',L('聆聽區域故事','Hear this island’s story'))}</div>${worldDetail()}`;
+  }else if(dialogType==='isle-locked'){
+    const destination=+detailId, previous=destination-1;
+    title=L('伊芙 · 航線尚未開放','Eve · Route locked');
+    body=`<div class="rpg-speech">${P('avatar','berry')}<p>${L(`要前往${worldName(destination)}，先在${worldName(previous)}完成守護者試煉。你仍可以在遊戲中心練習這個級別。`,`To visit ${worldName(destination)}, complete the Guardian Trial in ${worldName(previous)}. Its vocabulary remains available in the Arcade.`)}</p></div>`;
+  }else if(dialogType==='notice-center'){
+    title=L('通知中心','Notifications');
+    body=`<ul class="expedition-inbox">${S.expedition.inbox.map(row=>`<li>${P(row.kind==='unlock'?'chest':'star')}<div><strong>${E(L(row.zh,row.en))}</strong><time>${E(new Date(row.at).toLocaleString(S.settings.lang==='en'?'en':'zh-TW'))}</time></div>${row.action==='open-room-shop'?B('open-room-shop',L('前往商店','Visit shop'),'tiny'):''}</li>`).join('')||`<li>${L('近期還沒有通知。','No recent notifications.')}</li>`}</ul>`;
+  }else if(dialogType==='expedition-finale'){
+    const totals=Object.values(S.days).reduce((acc,day)=>[acc[0]+day.answers,acc[1]+day.right],[0,0]);
+    title=L('光字群島全數通關！','The Lumen Isles are restored!');
+    body=`<div class="expedition-finale">${P('star')}<strong>${L(...expedition.badges.expedition)}</strong><p>${L('六座島嶼已通關，伊芙把這段旅程寫進了冒險日誌。','Six islands are complete. Eve recorded your journey in the journal.')}</p><p>${S.xp} XP · ${Object.keys(S.stats).length} ${L('個已學單字','studied words')} · ${totals[1]} / ${totals[0]} ${L('題答對','correct answers')}</p>${B('nav:statistics',L('查看學習紀錄','View journal'),'primary')}</div>`;
   }else if(dialogType==='camp-log'){
     title=L('營地任務','Camp quests');
     body=home();
@@ -3206,7 +3572,8 @@ function drawDialog(){
     const line=narration.lines[narration.step];
     title=L(line[0],line[1]);
     body=`<div class="rpg-speech">${P('avatar','berry')}<p id="rpg-line" aria-label="${E(L(line[2],line[3]))}"></p></div>
-      <div class="actions">${B('next-line',narration.step+1<narration.lines.length?L('下一句','Next') : L('完成','Done'),'primary')}${B('skip-story',L('跳過劇情','Skip story'))}
+      ${narration.intro&&narration.step===0?'<div class="chest-art cheer expedition-gift" aria-hidden="true"><span class="rpg-chest"><i></i><b></b></span></div>':''}
+      <div class="actions">${B('next-line',narration.step+1<narration.lines.length?L('下一句','Next') : narration.intro?L('開始探索','Explore island'):L('完成','Done'),'primary')}${B('skip-story',L('跳過劇情','Skip story'))}
       ${route==='home'?B('nav:adventure',L('探索世界地圖','Explore the map')):''}</div>`;
   }else if(dialogType==='stories'){
     title=L('故事冒險','Story Mode');
@@ -3265,19 +3632,33 @@ function action(actionName){
   const [command,...args]=actionName.split(':'), id=args.join(':');
   switch(command){
     case 'nav': go(id);break;
-    case 'camp-log':showDialog('camp-log');break;
-    case 'game-return-world':world=S.session?.world||world;go('adventure');showDialog('game-world');break;
+    case 'notice-center':if(expedition)showDialog('notice-center');break;
+    case 'open-room-shop':homeTab='room';go('myhome');document.querySelector('#room-shop')?.focus();break;
+    case 'continue-expedition':continueExpedition();break;
+    case 'upgrade-home':{
+      if(!expedition)break;
+      const up=expedition.upgrade(S);
+      if(!up.available)break;
+      S.gold-=up.cost;S.expedition.homeLevel=up.next;
+      notice('home-level-'+up.next,`小屋升級至 Lv. ${up.next}！`,`Home reached Lv. ${up.next}!`,{kind:'level',priority:3});
+      save();render();tone(true);
+      if(motionOn())app.querySelector('.free-room')?.animate([{filter:'brightness(1)'},{filter:'brightness(1.4)'},{filter:'brightness(1)'}],420);
+      break;
+    }
+    case 'camp-log':dialogType='camp-log';render(true);break;
+    case 'game-return-world':if(S.expedition?.pending){continueExpedition();break;}world=S.session?.world||world;go('adventure');showDialog('game-world');break;
     case 'toggle-game-sound':S.settings.sound=!S.settings.sound;save();tone(true);render();break;
     case 'skip-rpg':rpg?.stop();break;
     case 'narrate':
       if(rpg){narration={lines:rpg.conversation(id,route==='practice'?(S.session?.world||S.profile.level):world,S.session),step:0};showDialog('narration');}break;
     case 'next-line':
-      if(narration&&++narration.step<narration.lines.length)drawDialog();else closeDialog();break;
-    case 'skip-story':closeDialog();break;
+      if(narration&&++narration.step<narration.lines.length)drawDialog();else if(narration?.intro)showDialog('game-world');else closeDialog();break;
+    case 'skip-story':if(narration?.intro&&dialogType==='narration')showDialog('game-world');else closeDialog();break;
     case 'backpack':go('wordbook');bookState='fav';shelf='words';page=0;render(true);break;
     case 'library':if(rpg)openLibrary();break;
     case 'menu':{const open=document.body.classList.toggle('menu-open');document.querySelector('.mobile-nav').setAttribute('aria-expanded',String(open));break;}
     case 'world':
+      if(expedition&&!expedition.open(S,+id)){showDialog('isle-locked',id);break;}
       world=+id;
       if(game){dialogType='game-world';render();}else render();
       break;
@@ -3288,17 +3669,21 @@ function action(actionName){
     case 'resume': if(S.session&&!S.session.done)go('practice');break;
     case 'timed':start('endless',pool('all',S.profile.level),{minutes:+id,count:8});break;
     case 'stage':{
-      const i=+id;if(i&&!S.stages[world+'-'+(i-1)])break;
+      const i=+id;if(!stageData[i]||expedition&&!expedition.open(S,world)||i&&!S.stages[world+'-'+(i-1)])break;
       const [, ,mode,count]=stageData[i],values=mode==='review'?[...pool('due',world),...pool('all',world)].filter((w,index,list)=>list.indexOf(w)===index):pool('all',world);
       start(mode,values,{count,stage:world+'-'+i,world});break;
     }
     case 'claimstage':{
       if(!S.stages[id]||S.claims['stage-'+id])break;
-      const gold=id.endsWith('-5')?25:10;S.claims['stage-'+id]=true;S.gold+=gold;save();render();tone(true);showDialog('chest',gold);break;
+      const gold=id.endsWith('-5')?25:10, before=S.gold;S.claims['stage-'+id]=true;S.gold+=gold;
+      notice('chest-'+id,`關卡寶箱 +${gold} 金幣`,`Stage chest +${gold} coins`,{kind:'gold',priority:2});checkHomeRewards(before);
+      save();render();tone(true);showDialog('chest',gold);break;
     }
     case 'claimweek':
     if(!S.claims[weekKey()]&&weekAnswers()>=50){
-        S.claims[weekKey()]=true;S.gold+=30;S.badges.week||=C.dateKey();save();render();tone(true);showDialog('chest',30);
+        const before=S.gold;S.claims[weekKey()]=true;S.gold+=30;S.badges.week||=C.dateKey();
+        notice(weekKey(),'每週挑戰完成：+30 金幣','Weekly challenge complete: +30 coins',{priority:2,kind:'gold'});checkHomeRewards(before);
+        save();render();tone(true);showDialog('chest',30);
       }break;
     case 'rate':if(q?.kind==='flash'&&q.flip) answer(+id>=2,[L('完全不會','Forgot'),L('有點印象','Hard'),L('大致熟悉','Good'),L('已經精通','Easy')][+id],+id);break;
     case 'choice':if(q?.options?.[+id]){const choice=q.options[+id];answer(C.normalized(choice.label)===C.normalized(q.answer),choice.label);}break;
@@ -3323,7 +3708,7 @@ function action(actionName){
     case 'shelf':shelf=id;page=0;render();break;
     case 'bookpage':page=Math.max(0,+id);render();break;
     case 'hometab':homeTab=id;page=0;render();break;
-    case 'fav':toggle(S.favorites,id);save();if(dialogType)drawDialog();else render();break;
+    case 'fav':toggle(S.favorites,id);if(S.favorites.includes(id))notice('fav-'+id,'單字圖鑑增加收藏：'+(byId.get(id)?.word||''),'Added to your wordbook: '+(byId.get(id)?.word||''),{cooldown:60000});save();if(dialogType)drawDialog();else render();break;
     case 'mark':toggle(S.highlights,id);save();drawDialog();break;
     case 'detail':showDialog('word',id);break;
     case 'retry':if(byId.has(id))start('mixed',[byId.get(id)],{count:1});break;
@@ -3339,8 +3724,11 @@ function action(actionName){
     case 'export':download();break;
     case 'download-page':portable?.savePage();break;
     case 'buy':{
-      const item=G.furniture.find(row=>row[0]===id);
-      if(item&&!S.items.includes(id)&&S.gold>=item[3]){S.gold-=item[3];S.items.push(id);save();render();tone(true);}break;
+      const item=catalog.find(row=>row[0]===id);
+      if(item&&item[3]>0&&!S.items.includes(id)&&S.gold>=item[3]&&(!item[5]||expedition.open(S,item[5]))){
+        S.gold-=item[3];S.items.push(id);notice('buy-'+id,'購入家具：'+item[1],'Furniture purchased: '+item[2],{kind:'home',action:'open-room-shop'});save();render();tone(true);
+        if(motionOn())app.querySelector(`[data-action="selectitem:${id}"]`)?.animate([{transform:'scale(.9)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],340);
+      }break;
     }
     case 'selectitem':furniture=furniture===id?'':id;render();break;
     case 'room-remove':if(roomEditor)placeFurniture(id,null);break;
@@ -3358,9 +3746,24 @@ app.addEventListener('click',event=>{
   const el=event.target.closest('[data-action]');
   if(!el||el.disabled)return;
   event.preventDefault();
+  if(game?.traveling())return;
   if(el.dataset.action!=='menu')document.body.classList.remove('menu-open');
   if(!musicTimer&&S.settings.music)music();
-  action(el.dataset.action);
+  const command=el.dataset.action;
+  if(expedition&&el.matches('.atlas-island')){
+    if(el.dataset.locked==='true'){action(command);return;}
+    sailTo(command,()=>action(command));
+  }else{
+    const selectingFromShop=el.closest('#room-shop')&&command.startsWith('selectitem:');
+    action(command);
+    if(selectingFromShop&&furniture&&matchMedia('(max-width:780px)').matches)app.querySelector('.free-room')?.scrollIntoView({block:'center'});
+  }
+});
+app.addEventListener('pointerover',event=>{
+  const island=event.target.closest('.atlas-island');
+  if(island&&event.pointerType==='mouse'&&!island.contains(event.relatedTarget)&&S.settings.sound&&Date.now()-hoverAt>380){
+    hoverAt=Date.now();melody([[880,.045]],.022);
+  }
 });
 app.addEventListener('change',event=>{
   const el=event.target,{id,value}=el;
@@ -3372,7 +3775,11 @@ app.addEventListener('change',event=>{
   else if(id==='bookTopic'){bookTopic=value;remember();}
   else if(id==='bookPos'){bookPos=value;remember();}
   else if(id==='bookList'){bookList=value;remember();}
-  else if(['lang','font','goal','dark','motion','sound','voice','music'].includes(id)){
+  else if(id==='roomTheme'&&expedition){
+    if(+value===0||expedition.open(S,+value)){S.room.theme=+value;save();}
+    else say(L('先解鎖對應島嶼，才能使用這個主題。','Unlock the corresponding island to use this theme.'));
+    render();
+  }else if(['lang','font','goal','dark','motion','sound','voice','music','barrage'].includes(id)){
     S.settings[id]=el.type==='checkbox'?el.checked:el.tagName==='SELECT'&&['font','goal'].includes(id)?+value:value;
     if(id==='music')music();
     save();render();
@@ -3413,6 +3820,10 @@ app.addEventListener('submit',async event=>{
     if(!val('name'))return;
     const newcomer=!S.started;
     S.started=true;S.profile={name:val('name'),level:+val('level'),avatar:val('avatar'),pet:val('pet')};
+    if(newcomer&&expedition){
+      const gift=catalog.find(row=>row[0]==='isle-gift-1');
+      notice('starter-gift','獲得家園禮物：'+gift[1],'Home gift received: '+gift[2],{kind:'home',action:'open-room-shop'});
+    }
     world=S.profile.level;scope=String(world);S.settings.goal=+val('goal');closeDialog();save();render(true);
     if(rpg&&newcomer&&route==='home')action('narrate:intro');
   }else if(type==='intervals'){
@@ -3444,13 +3855,13 @@ app.addEventListener('submit',async event=>{
     index();closeDialog();save();render();showDialog('word',id);
   }else if(type==='clear'){
     if(val('confirm')!=='WordQuest')return;
-    S=C.fresh();index();world=1;scope='1';q=null;result=null;clearInterval(musicTimer);musicTimer=null;
+    S=C.fresh();index();expedition?.reset();initializeExpedition();world=1;scope='1';q=null;result=null;clearInterval(musicTimer);musicTimer=null;
     closeDialog();await save();go('home');showDialog('profile');
   }else if(type==='import'){
     try{
       const file=data.get('backup'), parsed=JSON.parse(await file.text());
       if(!C.validBackup(parsed)||!validLibrary(parsed.state))throw new Error('Invalid backup');
-      S=parsed.state;index();world=S.profile.level;scope=String(world);filter='all';bookList='all';q=null;result=null;furniture='';
+      S=parsed.state;index();expedition?.reset();initializeExpedition();world=S.profile.level;scope=String(world);filter='all';bookList='all';q=null;result=null;furniture='';
       closeDialog();await save();go('home');say(L('備份已還原。','Backup restored.'));
     }catch{dialogStatus(L('備份格式或版本不符，目前資料已保留。','Backup format or version is invalid. Current progress was kept.'));}
   }
